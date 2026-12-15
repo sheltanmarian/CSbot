@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Science Department Assistant</title>
+<style>
+:root{--bg:#f4f6fb;--white:#fff;--ink:#20283a;--muted:#687386;--line:#e5e9f1;--blue:#3157c8;--blue-light:#edf2ff;--shadow:0 12px 35px rgba(31,45,85,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:1050px;margin:28px auto;padding:0 16px}.header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:bold;font-size:19px}
+.header h1{font-size:21px;margin:0 0 5px}.header p{margin:0;color:var(--muted);font-size:13px}.status{margin-left:auto;color:#238454;font-size:12px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:16px}.sidebar,.chat{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.sidebar{padding:18px;height:fit-content}.sidebar h3{font-size:14px;margin:0 0 12px}.topic{display:block;width:100%;text-align:left;border:0;background:white;padding:10px 11px;border-radius:9px;color:#39445a;margin:4px 0;cursor:pointer;font-size:13px}.topic:hover{background:var(--blue-light);color:var(--blue)}
+.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:17px;border-top:1px solid var(--line);padding-top:12px}
+.chat{display:flex;flex-direction:column;min-height:690px;overflow:hidden}.chat-top{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.chat-top strong{font-size:14px}.chat-top span{font-size:12px;color:var(--muted)}
+.messages{padding:22px;flex:1;overflow-y:auto;max-height:570px}.message{display:flex;margin:0 0 17px;gap:10px;align-items:flex-start}.message.user{justify-content:flex-end}
+.avatar{width:30px;height:30px;border-radius:10px;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-size:11px;font-weight:bold;flex-shrink:0}.user .avatar{order:2;background:#e9edf5;color:#48546b}
+.bubble{max-width:86%;padding:12px 14px;border-radius:4px 14px 14px 14px;background:#f2f4f8;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--blue);color:white;border-radius:14px 4px 14px 14px}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px 40px}.suggestion{border:1px solid #dce3f4;background:white;color:var(--blue);border-radius:20px;padding:8px 11px;font-size:12px;cursor:pointer}.suggestion:hover{background:var(--blue-light)}
+.input-area{border-top:1px solid var(--line);padding:15px 18px 17px}.input-row{display:flex;gap:9px}#question{flex:1;min-width:0;border:1px solid #dce2ec;border-radius:12px;padding:13px 14px;font-size:14px;outline:none}#question:focus{border-color:var(--blue)}
+#send{border:0;background:var(--blue);color:white;border-radius:12px;padding:0 20px;font-weight:600;cursor:pointer}#send:hover{background:#2446aa}.foot{font-size:11px;color:var(--muted);margin:9px 2px 0}
+@media(max-width:720px){.app{margin:14px auto}.layout{grid-template-columns:1fr}.sidebar{order:2}.chat{min-height:620px}.sidebar .topic{display:inline-block;width:auto;margin:3px}.status{display:none}.messages{padding:16px}.bubble{max-width:91%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="header"><div class="logo">CS</div><div><h1>Computer Science Department Assistant</h1><p>St. Joseph's College (Autonomous), Tiruchirappalli</p></div><div class="status">● Knowledge base loaded</div></header>
+<div class="layout">
+<aside class="sidebar">
+<h3>Explore department</h3>
+<button class="topic" data-q="Tell me about the department history and overview">Department overview</button>
+<button class="topic" data-q="Who is the HOD?">HOD details</button>
+<button class="topic" data-q="Show all faculty details and email addresses">Faculty details</button>
+<button class="topic" data-q="What courses are offered and what is the eligibility?">Courses and eligibility</button>
+<button class="topic" data-q="Show B.Sc semester subjects">B.Sc. subjects</button>
+<button class="topic" data-q="Show M.Sc semester subjects">M.Sc. subjects</button>
+<button class="topic" data-q="What are the class timings?">Timetable</button>
+<button class="topic" data-q="Tell me about labs and facilities">Labs and facilities</button>
+<button class="topic" data-q="Which companies visit for placements?">Placements</button>
+<button class="topic" data-q="How can I apply for admission?">Admission</button>
+<button class="topic" data-q="Give department contact details">Contact details</button>
+<div class="note">This is a simple offline keyword-search chatbot. It finds relevant information in the department data file; it is not a generative AI model.</div>
+</aside>
+<main class="chat">
+<div class="chat-top"><strong>Department Help Desk</strong><span>Ask about courses, faculty, admissions and more</span></div>
+<div class="messages" id="messages" aria-live="polite">
+<div class="message"><div class="avatar">AI</div><div class="bubble">Hello! Welcome to the Computer Science Department Assistant.\n\nAsk me about faculty, courses, subjects, timetable, placements, admission, facilities and contact details.</div></div>
+<div class="suggestions">
+<button class="suggestion" data-q="What courses are available?">Available courses</button>
+<button class="suggestion" data-q="Who are the faculty members?">Faculty members</button>
+<button class="suggestion" data-q="What is the B.Sc semester 6 syllabus?">B.Sc. Semester 6</button>
+</div>
+</div>
+<div class="input-area"><div class="input-row"><input id="question" type="text" placeholder="Type your question here..." autocomplete="off"><button id="send">Send</button></div><div class="foot">Tip: Try “What is the B.Sc. eligibility?” or “Show faculty email addresses”.</div></div>
+</main>
+</div>
+</div>
+<script src="department_data.js"></script>
+<script>
+const messages=document.getElementById("messages"), input=document.getElementById("question");
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function addMessage(text,who){const row=document.createElement("div");row.className="message "+(who==="user"?"user":"");const av=document.createElement("div");av.className="avatar";av.textContent=who==="user"?"You":"AI";const b=document.createElement("div");b.className="bubble";b.textContent=text;row.append(av,b);messages.appendChild(row);messages.scrollTop=messages.scrollHeight;}
+const sections=DEPARTMENT_TEXT.split(/\n(?=## )/).map(s=>({title:(s.match(/^## (.+)/)||[])[1]||"Department information",text:s}));
+function answerQuestion(question){
+ const q=norm(question); if(!q)return "Please type a question.";
+ const aliases={
+  "DEPARTMENT OVERVIEW":["department","overview","history","vision","mission","1983","1984"],
+  "HOD":["hod","head of department","head department"],
+  "FACULTY":["faculty","staff","professor","teacher","email address"],
+  "COURSES":["course","programme","program","degree","eligibility","duration","mca"],
+  "SUBJECTS":["subject","syllabus","semester","bsc","msc"],
+  "TIMETABLE AND CALENDAR":["timetable","class time","timing","shift","day order","exam","holiday","vacation","calendar","cia"],
+  "EVENTS AND ACHIEVEMENTS":["event","achievement","symposium","josephite","aion","workshop","competition"],
+  "LABS AND FACILITIES":["lab","facility","facilities","library","wifi","hostel","computer centre"],
+  "PLACEMENTS":["placement","company","companies","salary","package","job"],
+  "ADMISSION AND FEES":["admission","apply","application","document","scholarship","fee","fees"],
+  "CONTACT":["contact","address","location","phone","telephone","website","office hour"]
+ };
+ let chosen=sections.filter(sec=>{const title=norm(sec.title);const words=aliases[sec.title]||[title];return words.some(w=>q.includes(norm(w)));});
+ // If a semester is asked, keep the relevant course/subjects section.
+ if(q.includes("semester")||q.includes("subject")||q.includes("syllabus")) chosen=sections.filter(s=>["SUBJECTS"].includes(s.title));
+ if(q.includes("email")||q.includes("faculty")||q.includes("staff")) chosen=sections.filter(s=>s.title==="FACULTY"||s.title==="HOD");
+ if(q.includes("fee")||q.includes("fees")) chosen=sections.filter(s=>s.title==="ADMISSION AND FEES"||s.title==="COURSES");
+ if(q.includes("admission")) chosen=sections.filter(s=>s.title==="ADMISSION AND FEES"||s.title==="COURSES");
+ if(q.includes("contact")||q.includes("address")||q.includes("phone")) chosen=sections.filter(s=>s.title==="CONTACT");
+ if(q.includes("placement")||q.includes("company")||q.includes("salary")) chosen=sections.filter(s=>s.title==="PLACEMENTS");
+ if(q.includes("lab")||q.includes("facility")) chosen=sections.filter(s=>s.title==="LABS AND FACILITIES");
+ if(q.includes("hod")) chosen=sections.filter(s=>s.title==="HOD");
+ if(q.includes("history")||q.includes("vision")||q.includes("mission")||q.includes("overview")) chosen=sections.filter(s=>s.title==="DEPARTMENT OVERVIEW");
+ if(q.includes("timetable")||q.includes("timing")||q.includes("shift")||q.includes("exam")||q.includes("holiday")) chosen=sections.filter(s=>s.title==="TIMETABLE AND CALENDAR");
+ if(q.includes("event")||q.includes("symposium")||q.includes("achievement")) chosen=sections.filter(s=>s.title==="EVENTS AND ACHIEVEMENTS");
+ if(chosen.length){
+   let result=chosen.map(s=>s.text.trim()).join("\n\n");
+   // For semester questions, narrow the displayed subjects around the requested semester.
+   if(q.includes("semester") && chosen[0].title==="SUBJECTS"){
+     const sem=(q.match(/semester\s*(\d|one|two|three|four|five|six)/)||[])[1];
+     if(sem){const n={one:"1",two:"2",three:"3",four:"4",five:"5",six:"6"}[sem]||sem;const lines=result.split("\n");const idx=lines.findIndex(l=>norm(l).includes("semester "+n));if(idx>=0){let end=idx+1;while(end<lines.length&&!/^B\.Sc|^M\.Sc/.test(lines[end])&&!/Semester [1-6]/.test(lines[end]))end++;result=lines.slice(Math.max(0,idx-1),end).join("\n");}}
+   }
+   return result+"\n\nNote: This answer is based on the department data file. Please confirm changing details such as fees, admission dates and schedules with the college.";
+ }
+ return "I couldn't find a clear match in the department data. Try asking about the HOD, faculty, courses, semester subjects, timetable, events, labs, placements, admission, fees or contact details.";
+}
+function send(){const q=input.value.trim();if(!q)return;addMessage(q,"user");input.value="";addMessage(answerQuestion(q),"bot");}
+document.getElementById("send").addEventListener("click",send);
+input.addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;send();}));
+</script>
+</body>
+</html>
